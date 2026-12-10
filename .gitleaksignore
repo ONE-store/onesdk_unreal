@@ -1,0 +1,3 @@
+# False positive: sha256 checksums of the ONEsdk iOS framework zips.
+# The key name (OneSDKPurchaseAPI) contains "API", which triggers the generic-api-key rule.
+onesdk_facade/Plugins/OneSdk/Source/ThirdParty/OneSdkIOS/BUILD_INFO.json:generic-api-key:12

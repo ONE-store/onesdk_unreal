@@ -1,0 +1,29 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0.0",
+	"FriendlyName": "ONEsdk",
+	"Description": "ONEsdk for Unreal - OneSdk.purchase (store-neutral in-app purchase for ONE store, Google Play and the App Store, with store extensions such as ONE store license). Stores included in the Android build are chosen by the Flavor setting; an iOS build uses the App Store.",
+	"Category": "Mobile",
+	"CreatedBy": "ONE store",
+	"CreatedByURL": "https://dev.onestore.net",
+	"DocsURL": "https://onestore-dev.gitbook.io/dev/eng/tools/onesdk/unreal/unified",
+	"MarketplaceURL": "",
+	"SupportURL": "",
+	"CanContainContent": false,
+	"IsBetaVersion": false,
+	"IsExperimentalVersion": false,
+	"Installed": false,
+	"Modules": [
+		{
+			"Name": "OneSdk",
+			"Type": "Runtime",
+			"LoadingPhase": "PreDefault"
+		},
+		{
+			"Name": "OneSdkEditor",
+			"Type": "Editor",
+			"LoadingPhase": "Default"
+		}
+	]
+}

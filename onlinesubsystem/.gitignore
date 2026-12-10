@@ -1,0 +1,41 @@
+# Unreal Engine
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+Build/*/Receipts/
+Build/*/UnrealGame/
+Build/Android/gradle/
+Build/Android/src/com/epicgames/unreal/DownloadShim.java
+Build/Android/project.properties
+Plugins/*/Binaries/
+Plugins/*/Intermediate/
+.vs/
+.vsconfig
+*.sln
+*.slnx
+*.suo
+*.opensdf
+*.sdf
+*.VC.db
+*.VC.opendb
+.idea/
+*.log
+
+# Signing keys (never commit)
+*.jks
+*.keystore
+Config/User*.ini
+
+# Build/ is ignored by the repo root (build/); re-include only the Android icons/resources
+!Build/
+Build/*
+!Build/Android/
+Build/Android/*
+!Build/Android/Icons/
+!Build/Android/res/
+
+# Engine default launch images that the editor's Android "Configure Now" copies into the project (same bytes as the engine's).
+# The build falls back to the engine's when they are missing. Remove these lines if the sample gets its own splash images.
+Build/Android/res/drawable/downloadimage*.png
+Build/Android/res/drawable/splashscreen_*.png

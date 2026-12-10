@@ -1,0 +1,34 @@
+{
+	"FileVersion": 3,
+	"EngineAssociation": "5.8",
+	"Category": "Samples",
+	"Description": "ONE store in-app purchase through the Unreal Online Subsystem (IOnlineStoreV2 / IOnlinePurchase / IOnlineIdentity).",
+	"Modules": [
+		{
+			"Name": "OneStoreIapOssDemo",
+			"Type": "Runtime",
+			"LoadingPhase": "Default",
+			"AdditionalDependencies": [
+				"Engine",
+				"UMG",
+				"OnlineSubsystem",
+				"OnlineSubsystemUtils"
+			]
+		}
+	],
+	"Plugins": [
+		{
+			"Name": "OnlineSubsystem",
+			"Enabled": true
+		},
+		{
+			"Name": "OnlineSubsystemUtils",
+			"Enabled": true
+		},
+		{
+			"Name": "OnlineSubsystemONEstore",
+			"Enabled": true,
+			"Optional": true
+		}
+	]
+}

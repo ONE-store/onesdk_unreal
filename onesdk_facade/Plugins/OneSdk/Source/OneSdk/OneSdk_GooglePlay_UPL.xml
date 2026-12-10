@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+	ONEsdk - Google Play adapter (Flavor = GooglePlay, All)
+	onesdk-purchase-googleplay wraps the Play Billing Library. Versions come from the BOM (OneSdk_UPL.xml).
+-->
+<root xmlns:android="http://schemas.android.com/apk/res/android">
+	<init>
+		<log text="OneSdk UPL: onesdk-purchase-googleplay"/>
+	</init>
+
+	<!--
+		The Play Billing Library pulls in Kotlin libraries through AndroidX: kotlin-stdlib 1.8.22, plus the old
+		kotlin-stdlib-jdk7/jdk8 1.6.21 through kotlinx-coroutines. Since Kotlin 1.8 those classes live in kotlin-stdlib,
+		so the old jdk7/jdk8 jars cause "Duplicate class" errors. UE's Gradle project has no Kotlin Gradle plugin to align
+		them. UE 5.7+ adds kotlin-stdlib-jdk7/jdk8 [1.8.0,) in its own build.gradle for this (KT-55297); older engines
+		do not (UE 5.5 failed without this).
+		The constraints only raise the minimum version of jars that are already present; they add nothing new.
+	-->
+	<buildGradleAdditions>
+		<insert>
+dependencies {
+	implementation 'com.onestorecorp.onesdk:onesdk-purchase-googleplay'
+	constraints {
+		implementation('org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22') { because 'merged into kotlin-stdlib since Kotlin 1.8' }
+		implementation('org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22') { because 'merged into kotlin-stdlib since Kotlin 1.8' }
+	}
+}
+		</insert>
+	</buildGradleAdditions>
+</root>

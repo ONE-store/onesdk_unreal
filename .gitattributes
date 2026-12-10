@@ -1,0 +1,11 @@
+# Windows batch files are checked out with CRLF on every platform (and in a downloaded ZIP):
+# cmd can fail to find a label in a file that has only LF line endings.
+*.bat text eol=crlf
+# Shell scripts stay LF, also in a Windows checkout
+*.sh text eol=lf
+
+# Binary files
+*.uasset binary
+*.umap binary
+*.png binary
+*.zip binary

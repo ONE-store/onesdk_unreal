@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+	ONEsdk - ONE store adapter (Flavor = OneStore, All)
+	onesdk-purchase-onestore wraps purchases (sdk-iap), license (sdk-licensing) and ONE store app features (sdk-auth, sdk-base),
+	and the module manifest also declares <queries> (purchase, auth and license services, onestore://).
+	Versions come from the BOM (OneSdk_UPL.xml).
+-->
+<root xmlns:android="http://schemas.android.com/apk/res/android">
+	<init>
+		<log text="OneSdk UPL: onesdk-purchase-onestore"/>
+		<setStringFromProperty result="OneStoreDevOption" ini="Engine" section="/Script/OneSdk.OneSdkSettings" property="OneStoreDevOption" default=""/>
+		<setBoolIsEqual result="bHasDevOption" arg1="$S(OneStoreDevOption)" arg2=""/>
+		<setBoolNot result="bHasDevOption" source="$B(bHasDevOption)"/>
+	</init>
+
+	<buildGradleAdditions>
+		<insert>
+dependencies {
+	implementation 'com.onestorecorp.onesdk:onesdk-purchase-onestore'
+}
+		</insert>
+	</buildGradleAdditions>
+
+	<androidManifestUpdates>
+		<!-- ONE store developer option (onestore_01 Global, onestore_02 United States) - leave empty for release builds -->
+		<if condition="bHasDevOption">
+			<true>
+				<setElement result="DevOptionMeta" value="meta-data"/>
+				<addAttribute tag="$DevOptionMeta" name="android:name" value="onestore:dev_option"/>
+				<addAttribute tag="$DevOptionMeta" name="android:value" value="$S(OneStoreDevOption)"/>
+				<addElement tag="application" name="DevOptionMeta"/>
+			</true>
+		</if>
+	</androidManifestUpdates>
+</root>

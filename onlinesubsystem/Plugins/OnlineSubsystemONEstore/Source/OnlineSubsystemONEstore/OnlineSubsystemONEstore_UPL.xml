@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+	OnlineSubsystemONEstore Android build additions.
+	Reads the plugin settings written by UONEstoreRuntimeSettings (Project Settings > Plugins > ONE store Online Subsystem).
+-->
+<root xmlns:android="http://schemas.android.com/apk/res/android">
+	<init>
+		<log text="OnlineSubsystemONEstore UPL init"/>
+		<!-- [OnlineSubsystemONEstore] bEnabled=false (written by the Android Store switch for Google Play builds) keeps the ONE store
+		     SDK, Java helpers and manifest entries out of the APK, so only one store's SDK ships. Absent section = enabled. -->
+		<setBoolFromProperty result="bONEstoreEnabled" ini="Engine" section="OnlineSubsystemONEstore" property="bEnabled" default="true"/>
+		<setBoolFromProperty result="bSupportsIAP" ini="Engine" section="OnlineSubsystemONEstore" property="bEnabled" default="true"/>
+		<if condition="bONEstoreEnabled">
+			<false>
+				<log text="OnlineSubsystemONEstore: [OnlineSubsystemONEstore] bEnabled=false - ONE store SDK and Java helpers are not included"/>
+			</false>
+		</if>
+		<!-- Test Store (onestore:dev_option): empty = Korea (production), onestore_01 Global, onestore_02 United States -->
+		<setStringFromProperty result="DevOption" ini="Engine" section="/Script/ONEstoreOnlineCommon.ONEstoreRuntimeSettings" property="DevOption" default=""/>
+		<setBoolIsEqual result="bNoDevOption" arg1="$S(DevOption)" arg2=""/>
+		<setBoolNot result="bEnableDevOption" source="$B(bNoDevOption)"/>
+		<setStringFromProperty result="SdkIapVersion" ini="Engine" section="/Script/ONEstoreOnlineCommon.ONEstoreRuntimeSettings" property="SdkIapVersion" default="21.04.00"/>
+		<!-- App License Checker (ALC): sdk-licensing + ONEstoreLicenseHelper.java, only when the project opts in -->
+		<setBoolFromProperty result="bEnableALC" ini="Engine" section="/Script/ONEstoreOnlineCommon.ONEstoreRuntimeSettings" property="bEnableAppLicenseCheck" default="false"/>
+		<setStringFromProperty result="SdkLicensingVersion" ini="Engine" section="/Script/ONEstoreOnlineCommon.ONEstoreRuntimeSettings" property="SdkLicensingVersion" default="2.2.1"/>
+		<setBoolAnd result="bAddALC" arg1="$B(bSupportsIAP)" arg2="$B(bEnableALC)"/>
+		<!-- Safety net: when ONE store is the default online subsystem, Google Play's BILLING permission must not ship even if
+		     [OnlineSubsystemGooglePlay.Store] bSupportsInAppPurchasing was left on. UBT adds the permission from that ini key
+		     before UPLs run, so it is removed here. Comparison is case-insensitive (FName semantics at runtime). -->
+		<setStringFromProperty result="DefaultOSS" ini="Engine" section="OnlineSubsystem" property="DefaultPlatformService" default=""/>
+		<setStringToLower result="DefaultOSSLower" source="$S(DefaultOSS)"/>
+		<setBoolIsEqual result="bONEstoreIsDefault" arg1="$S(DefaultOSSLower)" arg2="onestore"/>
+		<setBoolAnd result="bStripBilling" arg1="$B(bSupportsIAP)" arg2="$B(bONEstoreIsDefault)"/>
+		<!-- Mirror image of the stale-helper problem: UEDeployAndroid copies GooglePlayStoreHelper.java / GooglePlayGamesWrapper.java
+		     while Enable Google Play Support is on and never removes them, so after switching to ONE store they would still be
+		     compiled without the Play Billing / Play Games libraries. -->
+		<setBoolFromProperty result="bGooglePlaySupport" ini="Engine" section="/Script/AndroidRuntimeSettings.AndroidRuntimeSettings" property="bEnableGooglePlaySupport" default="false"/>
+		<!-- onestore:dev_option is for testing only; never ship it (Release Check also blocks it). -->
+		<setBoolNot result="bNotDistribution" source="$B(Distribution)"/>
+		<setBoolAnd result="bAddDevOption" arg1="$B(bEnableDevOption)" arg2="$B(bNotDistribution)"/>
+		<dumpvars/>
+	</init>
+
+	<!-- ONE store IAP SDK dependency (Maven Central, already declared by the engine's Gradle template) -->
+	<buildGradleAdditions>
+		<if condition="bSupportsIAP">
+			<true>
+				<insert>
+dependencies {
+	implementation 'com.onestorecorp.sdk:sdk-iap:</insert>
+				<insertValue value="$S(SdkIapVersion)"/>
+				<insert>'
+}
+				</insert>
+			</true>
+		</if>
+		<!-- sdk-licensing also comes from Maven Central. -->
+		<if condition="bAddALC">
+			<true>
+				<insert>
+dependencies {
+	implementation 'com.onestorecorp.sdk:sdk-licensing:</insert>
+				<insertValue value="$S(SdkLicensingVersion)"/>
+				<insert>'
+}
+				</insert>
+			</true>
+		</if>
+	</buildGradleAdditions>
+
+	<androidManifestUpdates>
+		<if condition="bSupportsIAP">
+			<true>
+				<!-- Android 11+ package visibility for the ONE store service and the onestore:// scheme -->
+				<setBool result="bQueriesExist" value="false"/>
+				<loopElements tag="queries">
+					<setBool result="bQueriesExist" value="true"/>
+				</loopElements>
+				<if condition="bQueriesExist">
+					<true>
+						<addElements tag="queries">
+							<intent>
+								<action android:name="com.onestore.ipc.iap.IapService.ACTION" />
+							</intent>
+							<intent>
+								<action android:name="android.intent.action.VIEW" />
+								<data android:scheme="onestore" />
+							</intent>
+						</addElements>
+					</true>
+					<false>
+						<addElements tag="manifest">
+							<queries>
+								<intent>
+									<action android:name="com.onestore.ipc.iap.IapService.ACTION" />
+								</intent>
+								<intent>
+									<action android:name="android.intent.action.VIEW" />
+									<data android:scheme="onestore" />
+								</intent>
+							</queries>
+						</addElements>
+					</false>
+				</if>
+
+				<if condition="bAddDevOption">
+					<true>
+						<log text="OnlineSubsystemONEstore: adding onestore:dev_option (Test Store, non-distribution build)"/>
+						<setElement result="DevOptionMeta" value="meta-data"/>
+						<addAttribute tag="$DevOptionMeta" name="android:name" value="onestore:dev_option"/>
+						<addAttribute tag="$DevOptionMeta" name="android:value" value="$S(DevOption)"/>
+						<addElement tag="application" name="DevOptionMeta"/>
+					</true>
+				</if>
+			</true>
+		</if>
+		<if condition="bAddALC">
+			<true>
+				<!-- Package visibility for the ONE store licensing service; the IAP block above guarantees <queries> exists. -->
+				<addElements tag="queries">
+					<intent>
+						<action android:name="com.onestore.extern.licensing.LicensingService.ACTION" />
+					</intent>
+				</addElements>
+			</true>
+		</if>
+		<if condition="bStripBilling">
+			<true>
+				<log text="OnlineSubsystemONEstore: ONE store is the default online subsystem - removing com.android.vending.BILLING from the manifest"/>
+				<removePermission android:name="com.android.vending.BILLING"/>
+			</true>
+		</if>
+	</androidManifestUpdates>
+
+	<!-- Java helper bound from C++ through UE::Jni::FONEstoreStoreHelper -->
+	<prebuildCopies>
+		<if condition="bGooglePlaySupport">
+			<false>
+				<deleteFiles filespec="GooglePlayStoreHelper.java" recursive="true"/>
+				<deleteFiles filespec="GooglePlayGamesWrapper.java" recursive="true"/>
+			</false>
+		</if>
+		<if condition="bSupportsIAP">
+			<true>
+				<copyFile src="$S(PluginDir)/Java/com/epicgames/unreal/ONEstoreStoreHelper.java"
+				          dst="$S(BuildDir)/src/com/epicgames/unreal/ONEstoreStoreHelper.java" />
+			</true>
+			<false>
+				<!-- The gradle project under Intermediate/Android is incremental: a helper copied by an earlier ONE store build would
+				     still be compiled, and without sdk-iap it fails. UBT resolves deleteFiles against the *global* BuildDir
+				     (Intermediate/Android, not the per-arch arm64/ dir), so match by name recursively - this also cleans the
+				     gradle/app/src/main/java copy. -->
+				<deleteFiles filespec="ONEstoreStoreHelper.java" recursive="true"/>
+			</false>
+		</if>
+		<if condition="bAddALC">
+			<true>
+				<copyFile src="$S(PluginDir)/Java/com/epicgames/unreal/ONEstoreLicenseHelper.java"
+				          dst="$S(BuildDir)/src/com/epicgames/unreal/ONEstoreLicenseHelper.java" />
+			</true>
+			<false>
+				<!-- Same for the ALC helper when bEnableAppLicenseCheck is turned off after a build that had it on. -->
+				<deleteFiles filespec="ONEstoreLicenseHelper.java" recursive="true"/>
+			</false>
+		</if>
+	</prebuildCopies>
+
+	<proguardAdditions>
+		<if condition="bSupportsIAP">
+			<true>
+				<insert>
+-keep class com.epicgames.unreal.ONEstoreStoreHelper { *; }
+-keep class com.gaa.sdk.** { *; }
+				</insert>
+			</true>
+		</if>
+		<if condition="bAddALC">
+			<true>
+				<insert>
+-keep class com.epicgames.unreal.ONEstoreLicenseHelper { *; }
+-keep class com.onestore.extern.licensing.** { *; }
+				</insert>
+			</true>
+		</if>
+	</proguardAdditions>
+
+	<gameActivityOnDestroyAdditions>
+		<if condition="bSupportsIAP">
+			<true>
+				<insert>
+		ONEstoreStoreHelper.onActivityDestroyed();
+				</insert>
+			</true>
+		</if>
+		<if condition="bAddALC">
+			<true>
+				<insert>
+		ONEstoreLicenseHelper.onActivityDestroyed();
+				</insert>
+			</true>
+		</if>
+	</gameActivityOnDestroyAdditions>
+</root>

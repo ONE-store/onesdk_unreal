@@ -1,0 +1,30 @@
+ONEsdk - Third-Party Open Source Notice
+===========================================================================
+
+ONEsdk (ONEstore iOS SDK; every XCFramework of the Swift package
+https://github.com/ONE-store/onesdk_ios) is distributed by One store Co.,
+Ltd. under the One store SDK Service Terms of Use; see the LICENSE.txt
+file next to this file. Each XCFramework also carries this notice and the
+LICENSE.txt at its root.
+
+This notice lists the third-party software included in the ONEsdk
+XCFrameworks' binaries - code that is copied, statically linked, or
+bundled as resources - with the license of each. System frameworks and
+libraries that the binaries only link against at run time are not part
+of the XCFrameworks: every iOS device provides them. Build-time-only and
+test-only tools and libraries are not included either.
+
+===========================================================================
+THIRD-PARTY SOFTWARE INCLUDED IN THE ONEsdk XCFRAMEWORKS
+
+  None that requires a notice. The ONEsdk XCFrameworks contain code
+  written by One store Co., Ltd. and the runtime support code that the
+  Swift compiler embeds in the binaries it builds (Swift.org; Apache
+  License 2.0 with Runtime Library Exception, under which such embedded
+  code may be redistributed without attribution). They link against the
+  system frameworks and libraries of Apple platforms (such as Foundation,
+  UIKit and StoreKit), which every iOS device provides.
+
+===========================================================================
+END OF THIRD-PARTY NOTICES
+===========================================================================

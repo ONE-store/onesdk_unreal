@@ -1,0 +1,16 @@
+{
+  "channel": "release",
+  "tag": "1.0.1",
+  "sdkVersion": "1.0.1",
+  "buildTag": "1.0.1-rc.2",
+  "buildCommit": "a95d094",
+  "flavor": "production",
+  "xcode": "2720 (27B52)",
+  "sdk": "iphoneos27.2",
+  "frameworks": {
+    "OneSDKCore": "d5e3a014544aa560a8da13c7e66e88d2fdc23287f3da3f3a7f82bbef3217177d",
+    "OneSDKPurchaseAPI": "f25265390fceb122dc586b894cec35e3502526c7ade31890b07123c04325d6fa",
+    "OneSDK": "610f528bf50e19f9fa6d8e12b605fba90d389bd795d60a3e2b449b66eff466a9",
+    "OneSDKPurchase": "ef0f8239228aeaf2bec0d303d158f384d9ee37b261e8c936aec2e80b94acc619"
+  }
+}

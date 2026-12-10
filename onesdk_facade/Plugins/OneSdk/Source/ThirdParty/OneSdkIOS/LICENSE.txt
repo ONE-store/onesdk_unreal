@@ -1,0 +1,51 @@
+ONEsdk - ONEstore iOS SDK
+License Summary, v1.0 - November 27, 2026
+Copyright (c) 2026 One store Co., Ltd. All rights reserved.
+
+Use of this SDK is subject to the terms and conditions set forth
+in the One store SDK Service Terms of Use, available at:
+  https://m.onestore.co.kr/common/license/ONESTORE_SDK_TERMS.html
+By downloading, installing, or using this SDK, you agree to be bound
+by such terms. The summary below is provided for convenience only;
+in case of any conflict, the One store SDK Service Terms of Use prevail.
+
+---------------------------------------------------------------------------
+LICENSE GRANT SUMMARY
+---------------------------------------------------------------------------
+
+One store Co., Ltd. grants you a non-exclusive, non-transferable,
+non-sublicensable, limited license to use this SDK solely for the
+purposes described below. This SDK is provided in binary form, as
+XCFrameworks. The interface files in each XCFramework (Swift module
+interfaces and the generated Objective-C header) describe the SDK's
+interfaces and are provided for reference and documentation purposes.
+The debug symbol files (dSYM) are provided only so that you can
+symbolicate crash reports of your application. The SDK's source code
+is not included.
+
+PERMITTED USES:
+  - Integrate this SDK into your application to use the services and
+    features that One store Co., Ltd. provides through this SDK.
+  - Test and evaluate the SDK's functionality.
+  - Distribute and operate applications that include the integrated SDK.
+
+RESTRICTIONS:
+  - You may NOT reverse engineer, disassemble, decompile, or extract
+    source code from this SDK.
+  - You may NOT modify, enhance, or create derivative works from this SDK.
+  - You may NOT redistribute, sell, or lease this SDK independently.
+  - Some features may require a ONEstore Developer Center (ONEconsole)
+    account.
+  - You may NOT circumvent or evade any security mechanisms in this SDK.
+
+DISCLAIMER:
+  This SDK is provided "AS IS" without warranty of any kind, express or
+  implied. To the maximum extent permitted by law, One store Co., Ltd. is
+  not liable for any indirect, incidental, special, or punitive damages.
+
+---------------------------------------------------------------------------
+
+This SDK may depend on third-party software components, each of which
+has its own license. See the NOTICE.txt file next to this file for details.
+
+Last Updated: November 27, 2026

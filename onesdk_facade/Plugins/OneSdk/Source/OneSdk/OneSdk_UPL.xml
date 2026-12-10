@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+	ONEsdk - ONEsdk core + Unreal bridge (included in every Flavor)
+	Store adapter modules are added by OneSdk_OneStore_UPL.xml and OneSdk_GooglePlay_UPL.xml depending on Flavor (Build.cs).
+
+	ONEsdk binaries come from a Maven repository.
+	  - Repository URL and version: Project Settings > Plugins > ONEsdk (OneSdkMavenUrl, OneSdkVersion)
+	  - An empty URL means Maven Central. For a separate repository such as your own mirror, enter its URL
+	  - For authentication, onesdkMavenUser and onesdkMavenPassword in ~/.gradle/gradle.properties
+	    or the ONESDK_MAVEN_USER and ONESDK_MAVEN_PASSWORD environment variables (never put passwords in ini)
+-->
+<root xmlns:android="http://schemas.android.com/apk/res/android">
+	<init>
+		<log text="OneSdk UPL: ONEsdk core"/>
+		<setStringFromProperty result="OneSdkMavenUrl" ini="Engine" section="/Script/OneSdk.OneSdkSettings" property="OneSdkMavenUrl" default=""/>
+		<setStringFromProperty result="OneSdkVersion" ini="Engine" section="/Script/OneSdk.OneSdkSettings" property="OneSdkVersion" default="1.0.0"/>
+	</init>
+
+	<buildGradleAdditions>
+		<insertValue value="def onesdkMavenUrl = '$S(OneSdkMavenUrl)'"/>
+		<insertNewline/>
+		<insertValue value="def onesdkVersion = '$S(OneSdkVersion)'"/>
+		<insertNewline/>
+		<insert>
+repositories {
+	if (onesdkMavenUrl) {
+		maven {
+			url onesdkMavenUrl
+			def onesdkUser = project.findProperty('onesdkMavenUser') ?: System.getenv('ONESDK_MAVEN_USER')
+			if (onesdkUser) {
+				credentials {
+					username = onesdkUser
+					password = project.findProperty('onesdkMavenPassword') ?: System.getenv('ONESDK_MAVEN_PASSWORD')
+				}
+			}
+		}
+	} else {
+		mavenCentral()
+	}
+}
+dependencies {
+	implementation platform("com.onestorecorp.onesdk:onesdk-bom:${onesdkVersion}")
+	implementation 'com.onestorecorp.onesdk:onesdk'
+}
+		</insert>
+	</buildGradleAdditions>
+
+	<proguardAdditions>
+		<insert>
+-keep class com.onestorecorp.sdk.unreal.** { *; }
+		</insert>
+	</proguardAdditions>
+
+	<resourceCopies>
+		<copyFile src="$S(PluginDir)/Java/OneSdkBridge.java"
+		          dst="$S(BuildDir)/src/com/onestorecorp/sdk/unreal/OneSdkBridge.java"/>
+		<copyFile src="$S(PluginDir)/Java/PlayOptions.java"
+		          dst="$S(BuildDir)/src/com/onestorecorp/sdk/unreal/PlayOptions.java"/>
+		<copyFile src="$S(PluginDir)/Java/Json.java"
+		          dst="$S(BuildDir)/src/com/onestorecorp/sdk/unreal/Json.java"/>
+	</resourceCopies>
+</root>

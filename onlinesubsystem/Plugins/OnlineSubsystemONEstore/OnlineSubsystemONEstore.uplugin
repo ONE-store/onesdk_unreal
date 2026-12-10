@@ -1,0 +1,47 @@
+{
+	"FileVersion": 3,
+	"Version": 1,
+	"VersionName": "1.0.0",
+	"FriendlyName": "Online Subsystem ONE store",
+	"Description": "ONE store in-app purchase through the Unreal Online Subsystem (IOnlineStoreV2 / IOnlinePurchase / IOnlineIdentity / IOnlineExternalUI).",
+	"Category": "Online Platform",
+	"CreatedBy": "ONE store",
+	"CreatedByURL": "https://dev.onestore.net",
+	"DocsURL": "https://onestore-dev.gitbook.io/dev/eng/tools/onesdk/unreal/online-subsystem",
+	"MarketplaceURL": "",
+	"SupportURL": "",
+	"EnabledByDefault": false,
+	"CanContainContent": false,
+	"IsBetaVersion": false,
+	"Installed": false,
+	"Modules": [
+		{
+			"Name": "ONEstoreOnlineCommon",
+			"Type": "Runtime",
+			"LoadingPhase": "Default"
+		},
+		{
+			"Name": "OnlineSubsystemONEstore",
+			"Type": "Runtime",
+			"LoadingPhase": "Default",
+			"PlatformAllowList": [
+				"Android"
+			]
+		},
+		{
+			"Name": "ONEstoreOnlineEditor",
+			"Type": "Editor",
+			"LoadingPhase": "Default"
+		}
+	],
+	"Plugins": [
+		{
+			"Name": "OnlineSubsystem",
+			"Enabled": true
+		},
+		{
+			"Name": "OnlineSubsystemUtils",
+			"Enabled": true
+		}
+	]
+}
